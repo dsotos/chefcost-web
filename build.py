@@ -31,7 +31,8 @@ def e(s):
 def render(lang):
     d = T[lang]
     tpl = open(os.path.join(ROOT, 'src', 'page.template.html'), encoding='utf-8').read()
-    play = PLAY + '&hl=' + d['hl']
+    # referrer con UTM: Play Console atribuye la instalacion a la web y al idioma de la pagina
+    play = PLAY + '&hl=' + d['hl'] + '&referrer=utm_source%3Dweb_escandallo%26utm_medium%3Dweb%26utm_campaign%3Dweb_' + lang
     hreflang = '\n'.join(
         f'<link rel="alternate" hreflang="{T[l]["hl"] if l == "pt" else l}" href="{url(l)}">' for l in LANGS
     ) + f'\n<link rel="alternate" hreflang="x-default" href="{url(X_DEFAULT)}">'
